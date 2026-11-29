@@ -576,31 +576,34 @@
     return el ? el.value : null;
   }
 
-  function buildPayload(){
+  function buildFormData(){
     const fileInput = document.querySelector('.upload-box input[type="file"]');
-    return {
-      submittedAt: new Date().toISOString(),
-      source: 'request-form',
-      pageLanguage: PAGE_LANGUAGE,
-      job: {
-        types: checkedValues('job'),
-        description: document.getElementById('desc').value,
-        photoCount: fileInput && fileInput.files ? fileInput.files.length : 0,
-        buyMaterials: document.getElementById('buybring').checked
-      },
-      schedule: {
-        address: document.getElementById('addr').value,
-        when: radioValue('when'),
-        timeOfDay: radioValue('time')
-      },
-      contact: {
-        name: document.getElementById('name').value,
-        phone: document.getElementById('phone').value,
-        email: document.getElementById('email').value,
-        preferredLanguage: radioValue('lang')
-      },
-      agreedToTerms: document.getElementById('agree').checked
-    };
+    const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+    const fd = new FormData();
+
+    fd.append('submittedAt', new Date().toISOString());
+    fd.append('source', 'request-form');
+    fd.append('pageLanguage', PAGE_LANGUAGE);
+
+    fd.append('job.types', checkedValues('job').join(','));
+    fd.append('job.description', document.getElementById('desc').value);
+    fd.append('job.photoCount', String(files.length));
+    fd.append('job.buyMaterials', String(document.getElementById('buybring').checked));
+
+    fd.append('schedule.address', document.getElementById('addr').value);
+    fd.append('schedule.when', radioValue('when') || '');
+    fd.append('schedule.timeOfDay', radioValue('time') || '');
+
+    fd.append('contact.name', document.getElementById('name').value);
+    fd.append('contact.phone', document.getElementById('phone').value);
+    fd.append('contact.email', document.getElementById('email').value);
+    fd.append('contact.preferredLanguage', radioValue('lang') || '');
+
+    fd.append('agreedToTerms', String(document.getElementById('agree').checked));
+
+    files.forEach(function(file){ fd.append('photos', file, file.name); });
+
+    return fd;
   }
 
   requestForm.addEventListener('submit', function(e){
@@ -610,12 +613,13 @@
       return;
     }
 
-    const payload = buildPayload();
+    const formData = buildFormData();
 
+    // Do not set Content-Type manually — the browser sets the multipart
+    // boundary automatically when the body is a FormData instance.
     fetch(WEBHOOK_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: formData
     }).catch(function(err){
       console.warn('Webhook not reachable yet (expected until n8n is wired up):', err);
     }).finally(function(){
