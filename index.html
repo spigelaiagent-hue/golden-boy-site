@@ -1,0 +1,733 @@
+<meta charset="UTF-8">
+<title>Golden Boy — Berlin Home Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    /* ground */
+    --paper:#FFFFFF;
+    --paper-tint:#F6F1E7;
+    --ink:#211A13;
+    --ink-soft:#6C6052;
+    --line:#E9E0D2;
+    --cream:#FBF6EC;
+
+    /* bright block palette — saturated, high-energy, white ground */
+    --violet:#4A3FE8;    --violet-dark:#3B30C9;
+    --coral:#FF6B45;     --coral-dark:#E8542E;
+    --mint:#15AE76;      --mint-dark:#0F8F60;
+    --pink:#FFB6D5;      --pink-dark:#F08FBB;
+    --maroon:#3B0F2E;    --maroon-dark:#2A0921;
+    --gold:#FFB92B;      --gold-dark:#E89F12;
+
+    /* kept as aliases so existing component rules (ticks, prices, CTA) stay wired to one primary accent */
+    --plum:var(--violet); --plum-dark:var(--violet-dark);
+    --moss:var(--mint);   --moss-dark:var(--mint-dark);
+    --rust:var(--coral);  --rust-dark:var(--coral-dark);
+    --ochre:var(--gold);  --ochre-dark:var(--gold-dark);
+
+    --shadow: 0 14px 34px -20px rgba(33,26,19,.35);
+    --r-card:8px;
+    --r-block:2px;
+    --r-pill:8px;
+  }
+  /* Light-only by design: the brand ground is white/sand and this page does
+     not switch to a dark palette, regardless of system theme preference. */
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    max-width:100vw;
+    overflow-x:hidden;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+  @media (min-width:640px){ .wrap{ padding:0 32px; } }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+  :focus-visible{ outline:2px solid var(--plum); outline-offset:3px; border-radius:4px; }
+
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    letter-spacing:-.008em;
+    text-wrap:balance;
+    margin:0;
+    line-height:1.06;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:.8rem;
+    color:var(--plum);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{ content:'+'; font-family:'Bricolage Grotesque'; font-size:1.1em; font-weight:800; }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  @media (min-width:640px){ .nav{ padding:19px 0; } }
+  .logo{
+    display:flex; flex-direction:column; align-items:flex-start; line-height:1; gap:5px;
+    text-decoration:none; color:inherit;
+  }
+  .logo-mark{ height:26px; width:auto; }
+  @media (min-width:640px){ .logo-mark{ height:32px; } }
+  .logo span{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'Work Sans'; font-weight:700; text-transform:uppercase;
+    font-size:.64rem; letter-spacing:.07em; color:var(--ink-soft);
+  }
+  .logo span::before{
+    content:''; width:7px; height:7px; background:var(--gold); flex:none;
+  }
+  .nav-links{display:flex; gap:28px; font-family:'Work Sans'; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.02em;}
+  .nav-links a{ position:relative; text-decoration:none; opacity:.72; padding-bottom:5px; transition:opacity .15s; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--plum); transform:scaleX(0); transform-origin:left;
+    transition:transform .2s ease;
+  }
+  .nav-links a:hover{opacity:1; color:var(--plum);}
+  .nav-links a:hover::after{ transform:scaleX(1); }
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:'Work Sans'; font-weight:800; font-size:.95rem;
+    text-transform:uppercase; letter-spacing:.03em;
+    padding:16px 26px; border-radius:var(--r-pill);
+    text-decoration:none; cursor:pointer; border:2px solid transparent;
+    white-space:nowrap; transition:background .15s, color .15s, border-color .15s;
+  }
+  .btn-primary{ background:var(--plum); color:var(--cream); }
+  .btn-primary:hover{ background:var(--plum-dark); }
+  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
+  .btn-sm{ padding:10px 18px; font-size:.78rem; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:52px 0 56px; }
+  @media (min-width:640px){ .hero{ padding:72px 0 64px; } }
+  .hero h1{ font-size:clamp(3rem, 9.5vw, 6.4rem); letter-spacing:-.005em; max-width:16ch; }
+  .hero h1 .accent{ color:var(--plum); }
+  .hero p.lead{ font-size:1.22rem; color:var(--ink-soft); max-width:46ch; margin:22px 0 32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* ---------- proof (stat bento) ---------- */
+  .proof{ padding-top:0; }
+
+  .bento{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  @media (min-width:400px){ .bento{ gap:16px; } }
+  @media (min-width:640px){ .bento{ grid-template-columns:1.3fr 1fr; gap:18px; } }
+  .bento-tile{
+    position:relative; overflow:hidden;
+    border-radius:var(--r-block);
+    padding:24px 22px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    gap:22px;
+    min-height:148px;
+  }
+  @media (min-width:960px){ .bento-tile{ min-height:188px; padding:30px 28px; } }
+  .bento-tile.wide{ grid-column:1 / -1; }
+  @media (min-width:640px){ .bento-tile.wide{ grid-column:auto; min-height:260px; } }
+  .bento-tile .num{
+    font-family:'Bricolage Grotesque'; font-weight:800;
+    font-size:clamp(2.1rem, 8vw, 3.1rem);
+    line-height:1; letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .bento-tile .msg{
+    font-family:'Bricolage Grotesque'; font-weight:800;
+    font-size:clamp(1.4rem, 4.2vw, 2rem);
+    line-height:1.1; letter-spacing:-.005em;
+    position:relative; z-index:1;
+  }
+  .bento-tile .lbl{
+    font-size:.86rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    line-height:1.3; position:relative; z-index:1;
+  }
+  .bento-tile .sub{
+    font-size:1rem; font-weight:400; opacity:.85; line-height:1.4;
+    position:relative; z-index:1; margin-top:2px;
+  }
+  .bento-tile .arc{
+    position:absolute; right:-46px; bottom:-46px; width:160px; height:160px;
+    pointer-events:none;
+  }
+  .t-violet{ background:var(--violet); color:var(--cream); }
+  .t-coral{ background:var(--coral); color:var(--cream); }
+  .t-mint{ background:var(--mint); color:var(--cream); }
+  .t-pink{ background:var(--pink); color:var(--maroon); }
+  .t-maroon{ background:var(--maroon); color:var(--cream); }
+  .t-gold{ background:var(--gold); color:var(--ink); }
+
+  /* ---------- sections ---------- */
+  section{ padding:64px 0; }
+  @media (min-width:640px){ section{ padding:88px 0; } }
+  .section-head{ max-width:620px; margin-bottom:40px; }
+  @media (min-width:640px){ .section-head{ margin-bottom:52px; } }
+  .section-head h2{ font-size:clamp(2.1rem, 5.6vw, 3.2rem); }
+  .section-head p{ color:var(--ink-soft); margin-top:14px; font-size:1.03rem; }
+  .alt{ background:var(--paper-tint); }
+
+  /* services */
+  .svc-grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:640px){ .svc-grid{ grid-template-columns:repeat(2,1fr); gap:20px; } }
+  @media (min-width:960px){ .svc-grid{ grid-template-columns:repeat(3,1fr); gap:22px; } }
+  .svc-card{
+    border-radius:var(--r-card); overflow:hidden;
+    background:var(--paper); border:1px solid var(--line);
+    display:flex; flex-direction:column;
+  }
+  .svc-photo{
+    position:relative; aspect-ratio:1/1; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .svc-photo::after{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(130% 110% at 18% 12%, rgba(255,255,255,.3), transparent 60%);
+  }
+  .svc-placeholder{
+    position:absolute; inset:14px; z-index:1;
+    border:2px dashed rgba(251,246,236,.55); border-radius:4px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  }
+  .ph-pink .svc-placeholder, .ph-gold .svc-placeholder{ border-color:rgba(59,15,46,.4); }
+  .svc-placeholder svg{ width:30%; height:30%; max-width:52px; max-height:52px; color:rgba(251,246,236,.85); }
+  .ph-pink .svc-placeholder svg, .ph-gold .svc-placeholder svg{ color:rgba(59,15,46,.55); }
+  .svc-placeholder span{
+    font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em;
+    color:rgba(251,246,236,.85);
+  }
+  .ph-pink .svc-placeholder span, .ph-gold .svc-placeholder span{ color:rgba(59,15,46,.55); }
+  .ph-violet{ background:var(--violet); }
+  .ph-coral{ background:var(--coral); }
+  .ph-mint{ background:var(--mint); }
+  .ph-pink{ background:var(--pink); }
+  .ph-maroon{ background:var(--maroon); }
+  .ph-gold{ background:var(--gold); }
+  .svc-tag{
+    position:absolute; top:14px; left:14px; z-index:2;
+    background:var(--cream); color:var(--ink);
+    font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+    padding:7px 13px; border-radius:var(--r-pill);
+  }
+  .svc-arrow{
+    position:absolute; top:14px; right:14px; z-index:2;
+    width:36px; height:36px; border-radius:50%;
+    background:rgba(251,246,236,.92); color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .svc-arrow svg{ width:16px; height:16px; }
+  .svc-body{ padding:20px 22px 24px; display:flex; flex-direction:column; gap:9px; flex:1; }
+  .svc-card h3{ font-size:1.28rem; font-weight:800; letter-spacing:-.008em; }
+  .svc-card p{ font-size:.95rem; color:var(--ink-soft); margin:0; flex:1; }
+  .svc-price{ font-weight:700; font-size:.88rem; margin-top:6px; }
+  .svc-price b{ font-family:'Bricolage Grotesque'; font-weight:800; font-size:1.2rem; color:var(--plum); font-variant-numeric:tabular-nums; }
+
+  /* how it works */
+  .steps{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:760px){ .steps{ grid-template-columns:repeat(3,1fr); gap:24px; } }
+  .step{ padding:26px 22px 24px; border-radius:var(--r-card); border:1px solid var(--line); background:var(--paper); }
+  .step .num{
+    font-family:'Bricolage Grotesque'; font-weight:800; font-size:2.8rem; line-height:1;
+    display:block; margin-bottom:18px; font-variant-numeric:tabular-nums;
+  }
+  .step:nth-child(1) .num{ color:var(--plum); }
+  .step:nth-child(2) .num{ color:var(--moss); }
+  .step:nth-child(3) .num{ color:var(--rust); }
+  .step h3{ font-size:1.15rem; font-weight:800; margin-bottom:8px; letter-spacing:-.008em; }
+  .step p{ color:var(--ink-soft); font-size:.95rem; margin:0; }
+
+  /* promises */
+  .promise-grid{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:700px){ .promise-grid{ grid-template-columns:repeat(2,1fr); gap:20px 36px; } }
+  .promise{ display:flex; gap:15px; align-items:flex-start; }
+  .promise .tick{
+    flex:none; width:30px; height:30px; border-radius:var(--r-block);
+    background:var(--plum); color:var(--cream); display:flex; align-items:center; justify-content:center;
+  }
+  .promise:nth-child(1) .tick{ background:var(--violet); }
+  .promise:nth-child(2) .tick{ background:var(--coral); }
+  .promise:nth-child(3) .tick{ background:var(--mint); }
+  .promise:nth-child(4) .tick{ background:var(--gold); color:var(--ink); }
+  .promise h4{ font-family:'Work Sans'; font-weight:800; font-size:1.08rem; margin:0 0 4px; }
+  .promise p{ margin:0; color:var(--ink-soft); font-size:.94rem; }
+
+  /* pricing */
+  .price-table{ width:100%; min-width:460px; border-collapse:collapse; background:var(--paper); border-radius:var(--r-card); overflow:hidden; border:1px solid var(--line); }
+  .price-table th{
+    text-align:left; font-family:'Work Sans'; font-weight:800; text-transform:uppercase;
+    font-size:.7rem; letter-spacing:.06em; color:var(--ink-soft);
+    padding:16px 20px; border-bottom:1px solid var(--line);
+  }
+  .price-table td{ padding:17px 20px; border-bottom:1px solid var(--line); font-size:.95rem; }
+  .price-table tr:last-child td{ border-bottom:none; }
+  .price-table td.amt{ font-family:'Bricolage Grotesque'; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--plum); }
+  .row-tag{
+    display:inline-block; margin-left:10px;
+    background:var(--gold); color:var(--ink);
+    font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+    padding:4px 9px; border-radius:var(--r-block); vertical-align:middle;
+  }
+  .price-note{ margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
+  .table-wrap{ overflow-x:auto; border-radius:var(--r-card); }
+
+  /* faq */
+  .faq{ max-width:740px; }
+  details{ border-bottom:1px solid var(--line); padding:19px 0; }
+  details summary{
+    cursor:pointer; list-style:none; font-weight:800; font-size:1rem;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary .plus{ flex:none; width:20px; height:20px; position:relative; }
+  details summary .plus::before, details summary .plus::after{
+    content:''; position:absolute; background:var(--plum); border-radius:2px;
+  }
+  details summary .plus::before{ width:14px; height:3px; top:8.5px; left:3px; }
+  details summary .plus::after{ width:3px; height:14px; left:8.5px; top:3px; transition:transform .2s; }
+  details[open] summary .plus::after{ transform:rotate(90deg); opacity:0; }
+  details p{ color:var(--ink-soft); margin:13px 0 0; font-size:.94rem; max-width:62ch; }
+
+  /* final cta */
+  .cta-block{
+    background:var(--plum); border-radius:10px 10px 10px 2px;
+    padding:48px 26px; text-align:center; color:var(--cream);
+    display:flex; flex-direction:column; align-items:center; gap:20px;
+  }
+  @media (min-width:640px){ .cta-block{ padding:64px 48px; border-radius:14px 14px 14px 3px; } }
+  .cta-block h2{ font-size:clamp(2.2rem,5.6vw,3.4rem); color:var(--cream); }
+  .cta-block p{ opacity:.85; max-width:50ch; margin:0; }
+  .cta-block .btn-ghost{ border-color:var(--cream); color:var(--cream); }
+  .cta-block .btn-ghost:hover{ background:var(--cream); color:var(--plum); }
+  .cta-block .btn-primary{ background:var(--cream); color:var(--plum); }
+  .cta-block .btn-primary:hover{ background:#fff; }
+
+  .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(251,246,236,.14); border:1px solid rgba(251,246,236,.3);
+    border-radius:var(--r-pill); padding:6px 14px; font-size:.74rem; font-weight:700;
+  }
+
+  /* footer */
+  footer{ border-top:1px solid var(--line); padding:44px 0 28px; font-size:.85rem; color:var(--ink-soft); }
+  .foot-grid{ display:grid; grid-template-columns:1fr; gap:28px; margin-bottom:30px; }
+  @media (min-width:700px){ .foot-grid{ grid-template-columns:1.4fr 1fr 1fr; gap:32px; } }
+  footer h5{ font-family:'Work Sans'; font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:.72rem; color:var(--ink); margin:0 0 12px; }
+  footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color:var(--plum); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:18px; }
+
+  /* floating whatsapp */
+  .float-cta{
+    position:fixed; right:16px; bottom:16px; z-index:50;
+    display:flex; align-items:center; gap:9px;
+    background:var(--moss); color:var(--cream); border-radius:var(--r-pill);
+    padding:13px 18px; box-shadow:var(--shadow); text-decoration:none;
+    font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.03em;
+    transition:background .15s;
+  }
+  @media (min-width:640px){ .float-cta{ right:22px; bottom:22px; } }
+  .float-cta:hover{ background:var(--moss-dark); }
+</style>
+
+<header>
+  <div class="nav wrap">
+    <a href="#top" class="logo">
+      <img src="img/logo/title_violet.png" alt="Golden Boy" class="logo-mark">
+      <span>Home Service · Berlin</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#quote">Get my price</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Berlin · Handyman service</span>
+      <h1>One visit.<br><span class="accent">No surprises.</span></h1>
+      <p class="lead">Fixed price in 15 minutes over WhatsApp. We show up on time. You pay after the job's done.</p>
+      <div class="hero-ctas">
+        <a href="#quote" class="btn btn-primary">Get my price</a>
+        <a href="#" class="btn btn-ghost">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <div class="bento">
+        <div class="bento-tile wide t-violet">
+          <svg class="arc" viewBox="0 0 130 130" fill="none"><circle cx="65" cy="65" r="56" stroke="rgba(251,246,236,.3)" stroke-width="14"/></svg>
+          <span class="msg">Fixed price before we lift a finger.</span>
+          <span class="sub">No surprise add-ons at the door.</span>
+        </div>
+        <div class="bento-tile t-coral">
+          <span class="num">48h</span>
+          <span class="lbl">To your booked slot</span>
+        </div>
+        <div class="bento-tile t-mint">
+          <span class="num">15 min</span>
+          <span class="lbl">To a fixed quote</span>
+        </div>
+        <div class="bento-tile t-pink">
+          <span class="num">1h</span>
+          <span class="lbl">Arrival window, or you're compensated</span>
+        </div>
+        <div class="bento-tile t-maroon">
+          <svg class="arc" viewBox="0 0 130 130" fill="none"><circle cx="65" cy="65" r="56" stroke="rgba(255,107,69,.35)" stroke-width="14"/></svg>
+          <span class="msg">Our own crew.</span>
+          <span class="sub">Not a marketplace — we stand behind every visit.</span>
+        </div>
+        <div class="bento-tile t-gold">
+          <span class="num">EN·DE<br>UA·RU</span>
+          <span class="lbl">Whichever's easiest</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Pick your job</h2>
+        <p>Anything that doesn't need a certified Meister — done to one standard, by our own crew.</p>
+      </div>
+      <div class="svc-grid">
+
+        <article class="svc-card">
+          <div class="svc-photo ph-mint">
+            <span class="svc-tag">Popular</span>
+            <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            <div class="svc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Photo</span>
+            </div>
+          </div>
+          <div class="svc-body">
+            <h3>Furniture assembly</h3>
+            <p>Wardrobes, beds, shelving — built right, fixed to the wall where it matters.</p>
+            <div class="svc-price">from <b>€49</b> / item</div>
+          </div>
+        </article>
+
+        <article class="svc-card">
+          <div class="svc-photo ph-gold">
+            <span class="svc-tag">1 day</span>
+            <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            <div class="svc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Photo</span>
+            </div>
+          </div>
+          <div class="svc-body">
+            <h3>IKEA kitchens</h3>
+            <p>Cabinets, worktop, appliances hooked up — one crew, one day.</p>
+            <div class="svc-price">from <b>€925</b></div>
+          </div>
+        </article>
+
+        <article class="svc-card">
+          <div class="svc-photo ph-coral">
+            <span class="svc-tag">30–60 min</span>
+            <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            <div class="svc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Photo</span>
+            </div>
+          </div>
+          <div class="svc-body">
+            <h3>Mounting</h3>
+            <p>TVs, lamps, shelves, curtain rails — proper anchors, no cracked tiles.</p>
+            <div class="svc-price">from <b>€79</b></div>
+          </div>
+        </article>
+
+        <article class="svc-card">
+          <div class="svc-photo ph-violet">
+            <span class="svc-tag">Flagship</span>
+            <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            <div class="svc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Photo</span>
+            </div>
+          </div>
+          <div class="svc-body">
+            <h3>Small repairs</h3>
+            <p>A list of little jobs, one visit, minimum 2 hours of our time.</p>
+            <div class="svc-price">from <b>€228</b> / visit</div>
+          </div>
+        </article>
+
+        <article class="svc-card">
+          <div class="svc-photo ph-pink">
+            <span class="svc-tag">1 day</span>
+            <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            <div class="svc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Photo</span>
+            </div>
+          </div>
+          <div class="svc-body">
+            <h3>Move-in day</h3>
+            <p>We buy what's missing, assemble, mount and hang — ready same day.</p>
+            <div class="svc-price">from <b>€705</b></div>
+          </div>
+        </article>
+
+        <article class="svc-card">
+          <div class="svc-photo ph-maroon">
+            <span class="svc-tag">Documented</span>
+            <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+            <div class="svc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Photo</span>
+            </div>
+          </div>
+          <div class="svc-body">
+            <h3>Move-out protocol</h3>
+            <p>Before/after photos for your landlord, so your deposit comes back.</p>
+            <div class="svc-price">ask for a quote</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps, no back and forth</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Send a photo or describe the job</h3>
+          <p>WhatsApp works fine. The more detail, the sharper the price.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Get a fixed price and a slot</h3>
+          <p>Usually within 15 minutes. Next available slot, typically inside 48 hours.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>We do it, you pay after</h3>
+          <p>One visit, agreed price, card payment once the job is actually done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What you get</span>
+        <h2>The boring promises, kept</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise">
+          <div class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div><h4>Price doesn't move</h4><p>Once you confirm, that's the number — no surprise add-ons at the door.</p></div>
+        </div>
+        <div class="promise">
+          <div class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div><h4>Late? You get compensated</h4><p>We commit to a 1-hour arrival window, not a vague "sometime Tuesday."</p></div>
+        </div>
+        <div class="promise">
+          <div class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div><h4>We'll buy it and bring it</h4><p>Missing a bracket or a lamp from IKEA? We pick it up on the way.</p></div>
+        </div>
+        <div class="promise">
+          <div class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div><h4>An invoice that works for your taxes</h4><p>Use it toward the German household-services deduction.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>What it actually costs</h2>
+        <p>Real examples below. Every job gets its own fixed quote before anything is booked.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead><tr><th>Job</th><th>Typical time</th><th>From</th></tr></thead>
+          <tbody>
+            <tr><td>Mount a shelf, TV or lamp</td><td>30–60 min</td><td class="amt">€79</td></tr>
+            <tr><td>Assemble one furniture piece</td><td>45–90 min</td><td class="amt">€49</td></tr>
+            <tr><td>Handyman visit (task list) <span class="row-tag">Most booked</span></td><td>2h minimum</td><td class="amt">€228</td></tr>
+            <tr><td>Move-in day package</td><td>1 day</td><td class="amt">€705</td></tr>
+            <tr><td>IKEA kitchen installation</td><td>1 day</td><td class="amt">€925</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note">Prices include VAT (19%). Electrics, plumbing and painting are routed to our certified Meister partners.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Before you ask</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How do I pay? <span class="plus"></span></summary>
+          <p>By card, after the work is finished — not before, not on arrival.</p>
+        </details>
+        <details>
+          <summary>Do you bring materials? <span class="plus"></span></summary>
+          <p>Small fixings and standard parts, yes. For bigger items (a kitchen, a bed) we quote materials separately or pick them up for you.</p>
+        </details>
+        <details>
+          <summary>What if the crew is late? <span class="plus"></span></summary>
+          <p>We hold a 1-hour arrival window. Miss it, and you get compensation — no discussion needed.</p>
+        </details>
+        <details>
+          <summary>Which parts of Berlin do you cover? <span class="plus"></span></summary>
+          <p>All central districts to start; tell us your address and we'll confirm straight away.</p>
+        </details>
+        <details>
+          <summary>What languages do you speak? <span class="plus"></span></summary>
+          <p>English, German, Ukrainian and Russian — pick whichever is easiest.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="wrap">
+      <div class="cta-block">
+        <span class="tag">Replies in ~15 min</span>
+        <h2>Send a photo, get a price today</h2>
+        <p>No account, no call needed. Tell us what's going on and we'll come back with a fixed price and the next open slot.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary">WhatsApp us now</a>
+          <a href="#" class="btn btn-ghost">Email instead</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">GOLDEN BOY<span>Home Service · Berlin</span></div>
+        <p style="margin:14px 0 0; max-width:34ch;">A handyman crew for people moving in, settling down, or moving out — fixed prices, our own standard, one visit.</p>
+      </div>
+      <div>
+        <h5>Site</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Golden Boy HomeService — test build, not a live offer.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="float-cta" aria-label="Chat on WhatsApp">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.8 2.8 4.4 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+  // --- analytics stub: wire up real GA4 / Meta Pixel before this goes live ---
+  function trackEvent(name, params){
+    // TODO: replace with gtag('event', name, params) once GA4 ID (G-XXXXXXX) exists
+    // TODO: replace with fbq('track', name, params) once Meta Pixel ID exists
+    console.log('[analytics:test-build]', name, params || {});
+  }
+  document.querySelectorAll('a.btn-primary, a.float-cta').forEach(function(el){
+    el.addEventListener('click', function(){
+      trackEvent('cta_click', { label: el.textContent.trim() });
+    });
+  });
+</script>

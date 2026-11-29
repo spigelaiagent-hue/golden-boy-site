@@ -1,0 +1,363 @@
+<meta charset="UTF-8">
+<title>Datenschutzerklärung — Golden Boy Handwerker-Team</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    --paper:#FFFFFF;
+    --paper-tint:#F6F1E7;
+    --sand:#F0E2C4;
+    --ink:#211A13;
+    --ink-soft:#6C6052;
+    --line:#E3D5B8;
+    --cream:#FBF6EC;
+
+    --violet:#5B2A86;    --violet-dark:#45205F;
+    --coral:#FF6B45;     --coral-dark:#E8542E;
+    --mint:#0E7A5F;      --mint-dark:#0A5C47;
+    --pink:#FF5C94;      --pink-dark:#E8437C;
+    --maroon:#3B0F2E;    --maroon-dark:#2A0921;
+    --gold:#FFB92B;      --gold-dark:#E89F12;
+
+    --plum:var(--maroon); --plum-dark:var(--maroon-dark);
+    --moss:var(--mint);   --moss-dark:var(--mint-dark);
+    --rust:var(--coral);  --rust-dark:var(--coral-dark);
+    --ochre:var(--gold);  --ochre-dark:var(--gold-dark);
+
+    --shadow: 0 14px 34px -20px rgba(33,26,19,.35);
+    --r-card:8px;
+    --r-block:2px;
+    --r-pill:8px;
+
+    --stroke: 2.5px solid var(--ink);
+    --shadow-hard: 5px 5px 0 var(--ink);
+    --shadow-hard-sm: 3px 3px 0 var(--ink);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    max-width:100vw;
+    overflow-x:hidden;
+    background:var(--paper-tint);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+  @media (min-width:640px){ .wrap{ padding:0 32px; } }
+  :focus-visible{ outline:2px solid var(--plum); outline-offset:3px; border-radius:4px; }
+
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    letter-spacing:-.008em;
+    text-wrap:balance;
+    margin:0;
+    line-height:1.1;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:var(--maroon);
+    border-bottom:3px solid var(--gold);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:10px; padding-bottom:10px;
+    gap:16px;
+  }
+  @media (max-width:759px){ .nav{ padding-top:6px; padding-bottom:6px; } }
+  .logo{
+    display:flex; flex-direction:column; align-items:flex-start; line-height:1; gap:0;
+    text-decoration:none; color:inherit;
+    flex:none;
+  }
+  .logo-mark{ height:34px; width:auto; }
+  @media (min-width:640px){ .logo-mark{ height:44px; } }
+  @media (min-width:960px){ .logo-mark{ height:50px; } }
+  .nav-links{display:flex; gap:26px; font-family:'Work Sans', sans-serif; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--cream);}
+  .nav-links a{ position:relative; text-decoration:none; opacity:.78; padding-bottom:5px; transition:opacity .15s; color:inherit; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .2s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{ transform:scaleX(1); }
+  @media (max-width:760px){ .nav-links{display:none;} }
+  .btn-header{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.86rem;
+    text-transform:uppercase; letter-spacing:.06em;
+    padding:12px 20px; border-radius:var(--r-pill);
+    text-decoration:none; cursor:pointer; border:var(--stroke);
+    white-space:nowrap; flex:none;
+    background:var(--gold); color:var(--maroon);
+    box-shadow:4px 4px 0 var(--cream);
+    transition:background .12s, transform .12s, box-shadow .12s;
+  }
+  .btn-header:hover{ background:#FFC94D; transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--cream); }
+  .btn-header:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--cream); }
+  @media (min-width:640px){ .btn-header{ padding:14px 24px; font-size:.9rem; } }
+
+  .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
+
+  /* mobile hamburger menu */
+  .mobile-nav{ display:none; position:relative; background:none; border:none; box-shadow:none; filter:none; }
+  .mobile-nav > summary{ -webkit-appearance:none; appearance:none; }
+  .menu-toggle{
+    list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    -webkit-appearance:none; appearance:none;
+    display:flex; flex-direction:column; justify-content:center; gap:5px;
+    width:26px; height:38px; padding:0; margin:0;
+    background:none; border:none; box-shadow:none; outline:none; filter:none;
+  }
+  .menu-toggle::-webkit-details-marker{ display:none; }
+  .menu-toggle span{ display:block; width:100%; height:2px; background:var(--gold); opacity:.9; border-radius:2px; }
+  .mobile-nav[open] .menu-toggle span{ opacity:1; }
+  .mobile-menu{
+    display:none;
+    position:absolute; top:calc(100% + 10px); right:0; z-index:50;
+    background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm);
+    border-radius:var(--r-card); padding:10px; min-width:200px;
+    flex-direction:column; gap:2px;
+  }
+  .mobile-nav[open] .mobile-menu{ display:flex; }
+  .mobile-menu a{
+    display:block; padding:10px 12px; border-radius:5px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.85rem;
+    text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink); text-decoration:none;
+  }
+  .mobile-menu a:hover{ background:var(--paper-tint); }
+  @media (max-width:759px){
+    .mobile-nav{ display:block; }
+    .btn-header{ display:none; }
+  }
+
+  /* ---------- page intro ---------- */
+  .page-hero{ padding-top:40px; padding-bottom:8px; max-width:820px; margin:0 auto; }
+  @media (min-width:640px){ .page-hero{ padding-top:52px; padding-bottom:8px; } }
+  .page-hero h1{ font-size:clamp(1.9rem, 5vw, 2.6rem); }
+
+  main{ padding-bottom:40px; }
+
+  /* ---------- legal content ---------- */
+  .legal{ padding:28px 0 56px; }
+  .legal .wrap{ max-width:820px; }
+  .legal h2{ font-size:1.4rem; margin:38px 0 12px; }
+  .legal h2:first-of-type{ margin-top:8px; }
+  .legal h3{ font-size:1.05rem; margin:20px 0 8px; font-family:'Work Sans', sans-serif; font-weight:800; }
+  .legal p{ margin:0 0 14px; color:var(--ink-soft); }
+  .legal address{ font-style:normal; margin:0 0 14px; color:var(--ink-soft); line-height:1.7; }
+  .legal ul, .legal ol{ margin:0 0 14px; padding-left:22px; color:var(--ink-soft); }
+  .legal li{ margin-bottom:6px; }
+  .legal strong{ color:var(--ink); }
+  .legal a{ text-decoration:underline; color:var(--plum); }
+  .legal .todo{ background:var(--sand); border:1px dashed var(--ink-soft); border-radius:4px; padding:1px 7px; font-size:.86em; white-space:nowrap; }
+  .legal .intro-note{ background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm); border-radius:var(--r-card); padding:18px 20px; margin-bottom:30px; font-size:.92rem; }
+  .legal .intro-note p{ margin:0; color:var(--ink-soft); }
+
+  footer{ background:var(--sand); border-top:1px solid var(--line); padding:36px 0 16px; font-size:.85rem; color:var(--ink-soft); }
+  .foot-grid{ display:grid; grid-template-columns:1fr; gap:28px; margin-bottom:22px; }
+  @media (min-width:700px){ .foot-grid{ grid-template-columns:1.3fr 1fr; gap:32px; align-items:start; } }
+  .foot-brand{ display:flex; align-items:flex-end; gap:18px; }
+  .foot-mascot{ flex:none; }
+  .foot-mascot img{ height:clamp(84px, 11vw, 108px); width:auto; display:block; }
+  .foot-mascot-mobile{ display:none; }
+  @media (max-width:699px){
+    .foot-mascot{ display:none; }
+    .legal-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .foot-mascot-mobile{ display:flex; flex:none; }
+    .foot-mascot-mobile img{ height:clamp(86px, 22vw, 114px); width:auto; }
+  }
+  .foot-links{ display:flex; flex-direction:column; gap:28px; }
+  @media (min-width:700px){ .foot-links{ flex-direction:row; gap:28px; align-items:flex-start; } }
+  footer h5{ font-family:'Work Sans', sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:.72rem; color:var(--ink); margin:0 0 12px; }
+  footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color:var(--plum); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+
+<header>
+  <div class="nav wrap">
+    <a href="header-concept.html" class="logo" title="Zur Startseite">
+      <img src="img/logo/logo_handyman_crew.webp" alt="Golden Boy · Handwerker-Team · Berlin" class="logo-mark">
+    </a>
+    <nav class="nav-links">
+      <a href="header-concept.html#services">Services</a>
+      <a href="header-concept.html#how">How it works</a>
+      <a href="header-concept.html#guarantees">Guarantees</a>
+      <a href="header-concept.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-header" href="request.html">Get my price</a>
+      <details class="mobile-nav">
+        <summary class="menu-toggle"><span></span><span></span><span></span></summary>
+        <div class="mobile-menu">
+          <a href="header-concept.html#services">Services</a>
+          <a href="header-concept.html#how">How it works</a>
+          <a href="header-concept.html#guarantees">Guarantees</a>
+          <a href="header-concept.html#faq">FAQ</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero wrap">
+    <h1>Datenschutzerklärung</h1>
+  </section>
+
+  <section class="legal">
+    <div class="wrap">
+
+      <div class="intro-note">
+        <p>Entwurf auf Basis der üblichen Anforderungen der DSGVO — bitte die gesamte Seite vor Veröffentlichung durch einen Rechtsanwalt oder Datenschutzbeauftragten prüfen lassen.</p>
+      </div>
+
+      <h2>1. Verantwortlicher</h2>
+      <address>
+        Erich Bachmann<br>
+        Golden Boy Handwerker-Team<br>
+        Warschauer Straße 34<br>
+        10243 Berlin, Deutschland<br>
+        E-Mail: <a href="mailto:hello@goldenboy.berlin">hello@goldenboy.berlin</a>
+      </address>
+
+      <h2>2. Allgemeines zur Datenverarbeitung</h2>
+      <p>Wir verarbeiten personenbezogene Daten unserer Nutzer grundsätzlich nur, soweit dies zur Bereitstellung einer funktionsfähigen Website sowie unserer Inhalte und Leistungen erforderlich ist. Die Verarbeitung erfolgt regelmäßig nur nach Einwilligung des Nutzers (Art. 6 Abs. 1 lit. a DSGVO) oder soweit sie zur Erfüllung eines Vertrags bzw. vorvertraglicher Maßnahmen erforderlich ist (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+      <h2>3. Bereitstellung der Website / Server-Logfiles</h2>
+      <p>Beim Aufruf unserer Website erhebt unser Hosting-Anbieter automatisch Informationen in sogenannten Server-Logfiles, die Ihr Browser automatisch übermittelt (u. a. IP-Adresse, Datum und Uhrzeit der Anfrage, Browsertyp, verwendetes Betriebssystem). Diese Daten sind nicht bestimmten Personen zuordenbar und werden nicht mit anderen Datenquellen zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren und stabilen Betrieb der Website).</p>
+
+      <h2>4. Anfrageformular „Preis anfragen“</h2>
+      <p>Wenn Sie unser Formular zur Preisanfrage nutzen, erheben wir die von Ihnen eingegebenen Daten: Name, Telefonnummer, E-Mail-Adresse, Adresse bzw. Stadtteil, Auftragsbeschreibung sowie optional hochgeladene Fotos. Diese Daten nutzen wir ausschließlich zur Bearbeitung Ihrer Anfrage, zur Erstellung eines Angebots und zur Terminabsprache.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahme bzw. Vertragserfüllung). Die Daten werden zur weiteren Bearbeitung an unser internes Buchungssystem (Workflow-Automatisierung auf Basis von n8n) übermittelt; mit dem jeweiligen Anbieter besteht, soweit erforderlich, ein Vertrag zur Auftragsverarbeitung gemäß Art. 28 DSGVO. Die Daten werden gelöscht, sobald sie für die Bearbeitung Ihrer Anfrage nicht mehr erforderlich sind, spätestens nach Ablauf gesetzlicher Aufbewahrungsfristen (z. B. handels- und steuerrechtlich bei abgeschlossenen Aufträgen).</p>
+
+      <h2>5. Kontaktaufnahme per WhatsApp</h2>
+      <p>Wenn Sie uns über WhatsApp kontaktieren, werden die von Ihnen übermittelten Daten (Telefonnummer, Nachrichteninhalt, ggf. Fotos) von WhatsApp Ireland Limited bzw. Meta Platforms Ireland Limited verarbeitet. Dabei kann es zu einer Übermittlung von Daten in die USA kommen. Die Nutzung erfolgt freiwillig und auf Ihre aktive Kontaktaufnahme hin (Art. 6 Abs. 1 lit. a DSGVO, konkludente Einwilligung). Informationen zur Datenverarbeitung durch WhatsApp finden Sie in der <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">Datenschutzrichtlinie von WhatsApp</a>.</p>
+
+      <h2>6. Google Analytics</h2>
+      <p>Diese Website nutzt Google Analytics (GA4), einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics verwendet Cookies bzw. ähnliche Technologien, die eine Analyse der Benutzung unserer Website ermöglichen (u. a. Seitenaufrufe, Verweildauer, Herkunft der Besucher). Die dabei erzeugten Informationen werden an einen Server von Google übertragen und dort gespeichert, dabei kann es zu einer Übermittlung in die USA kommen.</p>
+      <p>Die Nutzung erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie über den Cookie-Hinweis am unteren Bildschirmrand erteilen oder ablehnen können. Google Analytics wird technisch erst geladen, nachdem Sie „Akzeptieren“ ausgewählt haben; bei „Nur Notwendige“ wird kein Skript von Google geladen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie die Website-Daten Ihres Browsers für diese Seite löschen. Weitere Informationen zum Umgang mit Nutzerdaten bei Google Analytics finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+      <p>Wenn Sie die Einwilligung ablehnen, übermitteln wir lediglich die Information „Cookie-Hinweis abgelehnt“ zusammen mit Sprachversion und Zeitstempel — ohne IP-Adresse, Cookie oder sonstige personenbezogene Kennung — an unser eigenes internes System (n8n), um die Nutzung des Cookie-Hinweises statistisch auszuwerten. Rechtsgrundlage hierfür ist unser berechtigtes Interesse an der Funktionsfähigkeit und Auswertung unseres eigenen Einwilligungs-Mechanismus (Art. 6 Abs. 1 lit. f DSGVO); eine Datenweitergabe an Dritte findet hierbei nicht statt.</p>
+
+      <h2>7. Rechte der betroffenen Person</h2>
+      <p>Ihnen stehen folgende Rechte zu:</p>
+      <ul>
+        <li>Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten (Art. 15 DSGVO)</li>
+        <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
+        <li>Löschung Ihrer bei uns gespeicherten Daten (Art. 17 DSGVO)</li>
+        <li>Einschränkung der Datenverarbeitung (Art. 18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Widerspruch gegen die Verarbeitung Ihrer Daten bei uns (Art. 21 DSGVO)</li>
+        <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde, z. B. der <a href="https://www.datenschutz-berlin.de/" target="_blank" rel="noopener">Berliner Beauftragten für Datenschutz und Informationsfreiheit</a></li>
+      </ul>
+
+      <h2>8. Speicherdauer</h2>
+      <p>Sofern innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Gesetzliche Aufbewahrungsfristen (z. B. aus dem Handels- und Steuerrecht) bleiben unberührt.</p>
+
+      <h2>9. SSL- bzw. TLS-Verschlüsselung</h2>
+      <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung zur Übertragung vertraulicher Inhalte, wie zum Beispiel Anfragen, die Sie an uns als Seitenbetreiber senden.</p>
+
+      <h2>10. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+      <p>Diese Datenschutzerklärung ist aktuell gültig. Durch die Weiterentwicklung unserer Website und Angebote oder aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu ändern.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div>
+          <div class="logo">
+            <img src="img/logo/title_ink_small.webp" alt="Golden Boy" class="logo-mark" style="height:32px;">
+            <span style="color:var(--ink-soft);">Handyman Crew · Berlin</span>
+          </div>
+          <p style="margin:14px 0 0; max-width:34ch;">A handyman crew for people moving in, settling down, or moving out: fixed prices, our own standard, one visit.</p>
+        </div>
+        <div class="foot-mascot">
+          <img src="img/footer-bike.webp" alt="">
+        </div>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h5>Site</h5>
+          <ul>
+            <li><a href="header-concept.html#services">Services</a></li>
+            <li><a href="header-concept.html#pricing">Pricing</a></li>
+            <li><a href="header-concept.html#guarantees">Guarantees</a></li>
+            <li><a href="header-concept.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="legal-row">
+          <div>
+            <h5>Legal</h5>
+            <ul>
+              <li><a href="impressum.html">Impressum</a></li>
+              <li><a href="datenschutz.html">Datenschutz</a></li>
+              <li><a href="agb.html">AGB</a></li>
+            </ul>
+          </div>
+          <div class="foot-mascot-mobile"><img src="img/footer-bike.webp" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Golden Boy Handyman Crew.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('click', function(e){
+    document.querySelectorAll('.mobile-nav[open]').forEach(function(el){
+      if(!el.contains(e.target)) el.removeAttribute('open');
+    });
+  });
+</script>

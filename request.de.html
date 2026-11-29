@@ -1,0 +1,625 @@
+<meta charset="UTF-8">
+<title>Preis anfragen — Golden Boy Handwerker-Team</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="en" href="request.html">
+<link rel="alternate" hreflang="de" href="request.de.html">
+<link rel="alternate" hreflang="ru" href="request.ru.html">
+<script src="js/config.js"></script>
+<!-- Google Analytics (GA4) — replace G-XXXXXXXXXX with the real Measurement ID. -->
+<script>
+  var GB_PAGE_LANG = 'de';
+  var GB_GA_ID = GB_CONFIG.gaId;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  function loadGoogleAnalytics(){
+    if(window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GB_GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GB_GA_ID);
+  }
+
+  loadGoogleAnalytics();
+</script>
+<style>
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    --paper:#FFFFFF;
+    --paper-tint:#F6F1E7;
+    --sand:#F0E2C4;
+    --ink:#211A13;
+    --ink-soft:#6C6052;
+    --line:#E3D5B8;
+    --cream:#FBF6EC;
+
+    --violet:#5B2A86;    --violet-dark:#45205F;
+    --coral:#FF6B45;     --coral-dark:#E8542E;
+    --mint:#0E7A5F;      --mint-dark:#0A5C47;
+    --pink:#FF5C94;      --pink-dark:#E8437C;
+    --maroon:#3B0F2E;    --maroon-dark:#2A0921;
+    --gold:#FFB92B;      --gold-dark:#E89F12;
+
+    --plum:var(--maroon); --plum-dark:var(--maroon-dark);
+    --moss:var(--mint);   --moss-dark:var(--mint-dark);
+    --rust:var(--coral);  --rust-dark:var(--coral-dark);
+    --ochre:var(--gold);  --ochre-dark:var(--gold-dark);
+
+    --shadow: 0 14px 34px -20px rgba(33,26,19,.35);
+    --r-card:8px;
+    --r-block:2px;
+    --r-pill:8px;
+
+    --stroke: 2.5px solid var(--ink);
+    --shadow-hard: 5px 5px 0 var(--ink);
+    --shadow-hard-sm: 3px 3px 0 var(--ink);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    max-width:100vw;
+    overflow-x:hidden;
+    background:var(--paper-tint);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+  .form-wrap{max-width:720px; margin:0 auto; padding:0 20px;}
+  @media (min-width:640px){ .wrap, .form-wrap{ padding:0 32px; } }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+  :focus-visible{ outline:2px solid var(--plum); outline-offset:3px; border-radius:4px; }
+
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    letter-spacing:-.008em;
+    text-wrap:balance;
+    margin:0;
+    line-height:1.14;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-size:.74rem;
+    color:var(--ink);
+    background:var(--gold);
+    border:var(--stroke);
+    box-shadow:var(--shadow-hard-sm);
+    border-radius:var(--r-pill);
+    padding:7px 14px;
+    transform:rotate(-1.5deg);
+    margin-bottom:20px;
+  }
+  .eyebrow::before{ content:'+'; font-family:'Bricolage Grotesque', sans-serif; font-size:1.2em; font-weight:800; }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:var(--maroon);
+    border-bottom:3px solid var(--gold);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:10px; padding-bottom:10px;
+    gap:16px;
+  }
+  @media (max-width:759px){ .nav{ padding-top:6px; padding-bottom:6px; } }
+  .logo{
+    display:flex; flex-direction:column; align-items:flex-start; line-height:1; gap:0;
+    text-decoration:none; color:inherit;
+    flex:none;
+  }
+  .logo-mark{ height:34px; width:auto; }
+  @media (min-width:640px){ .logo-mark{ height:44px; } }
+  @media (min-width:960px){ .logo-mark{ height:50px; } }
+  .nav-links{display:flex; gap:26px; font-family:'Work Sans', sans-serif; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--cream);}
+  .nav-links a{ position:relative; text-decoration:none; opacity:.78; padding-bottom:5px; transition:opacity .15s; color:inherit; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .2s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{ transform:scaleX(1); }
+  @media (max-width:760px){ .nav-links{display:none;} }
+  .btn-header{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.86rem;
+    text-transform:uppercase; letter-spacing:.06em;
+    padding:12px 20px; border-radius:var(--r-pill);
+    text-decoration:none; cursor:pointer; border:var(--stroke);
+    white-space:nowrap; flex:none;
+    background:var(--gold); color:var(--maroon);
+    box-shadow:4px 4px 0 var(--cream);
+    transition:background .12s, transform .12s, box-shadow .12s;
+  }
+  .btn-header:hover{ background:#FFC94D; transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--cream); }
+  .btn-header:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--cream); }
+  @media (min-width:640px){ .btn-header{ padding:14px 24px; font-size:.9rem; } }
+
+  .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
+
+  /* mobile hamburger menu */
+  .mobile-nav{ display:none; position:relative; background:none; border:none; box-shadow:none; filter:none; }
+  .mobile-nav > summary{ -webkit-appearance:none; appearance:none; }
+  .menu-toggle{
+    list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    -webkit-appearance:none; appearance:none;
+    display:flex; flex-direction:column; justify-content:center; gap:5px;
+    width:26px; height:38px; padding:0; margin:0;
+    background:none; border:none; box-shadow:none; outline:none; filter:none;
+  }
+  .menu-toggle::-webkit-details-marker{ display:none; }
+  .menu-toggle span{ display:block; width:100%; height:2px; background:var(--gold); opacity:.9; border-radius:2px; }
+  .mobile-nav[open] .menu-toggle span{ opacity:1; }
+  .mobile-menu{
+    display:none;
+    position:absolute; top:calc(100% + 10px); right:0; z-index:50;
+    background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm);
+    border-radius:var(--r-card); padding:10px; min-width:200px;
+    flex-direction:column; gap:2px;
+  }
+  .mobile-nav[open] .mobile-menu{ display:flex; }
+  .mobile-menu a{
+    display:block; padding:10px 12px; border-radius:5px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.85rem;
+    text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink); text-decoration:none;
+  }
+  .mobile-menu a:hover{ background:var(--paper-tint); }
+  .mobile-menu .btn-primary{ margin-top:6px; text-align:center; font-size:.85rem; }
+  @media (max-width:759px){
+    .mobile-nav{ display:block; }
+    .btn-header{ display:none; }
+  }
+  .lang-switch{
+    position:relative; flex:none;
+    background:none; border:none; padding:0; margin:0; box-shadow:none; border-radius:0;
+  }
+  .lang-switch summary{
+    list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    display:inline-flex; align-items:center; gap:4px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.82rem;
+    text-transform:uppercase; letter-spacing:.06em;
+    color:var(--cream); opacity:.78;
+    padding:6px 2px;
+    transition:opacity .15s, color .15s;
+  }
+  .lang-switch summary::-webkit-details-marker{ display:none; }
+  .lang-switch summary::after{ content:'▾'; font-size:.65em; line-height:1; }
+  .lang-switch summary:hover{ opacity:1; }
+  .lang-switch[open] summary{ opacity:1; color:var(--gold); }
+  .lang-menu{
+    position:absolute; top:calc(100% + 8px); right:0; z-index:50;
+    background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm);
+    border-radius:var(--r-card); padding:6px; min-width:140px;
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .lang-menu a{
+    display:block; padding:8px 10px; border-radius:5px;
+    font-family:'Work Sans', sans-serif; font-weight:600; font-size:.84rem;
+    color:var(--ink); text-decoration:none;
+  }
+  .lang-menu a:hover{ background:var(--paper-tint); }
+  .lang-menu a.active{ color:var(--plum); font-weight:800; }
+  .lang-menu a.stub{ color:var(--ink-soft); }
+
+  .btn{
+    -webkit-appearance:none; appearance:none; margin:0;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.95rem;
+    text-transform:uppercase; letter-spacing:.06em;
+    padding:16px 26px; border-radius:var(--r-pill);
+    text-decoration:none; cursor:pointer; border:var(--stroke);
+    white-space:nowrap;
+    box-shadow:var(--shadow-hard);
+    transition:background .12s, color .12s, transform .12s, box-shadow .12s;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink); }
+  .btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+  .btn-primary{ background:var(--gold); color:var(--maroon); }
+  .btn-primary:hover{ background:var(--gold-dark); }
+  .btn-ghost{ background:var(--paper-tint); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
+  .btn-block{ width:100%; }
+
+  /* stub / "not wired yet" */
+  a.stub{ text-decoration:underline dashed; text-decoration-thickness:1.5px; }
+  .btn.stub, .btn-header.stub{ border-style:dashed !important; opacity:.85; }
+  .btn.stub::after, .btn-header.stub::after{ content:'(soon)'; font-weight:600; text-transform:none; letter-spacing:0; opacity:.7; font-size:.85em; }
+
+  /* ---------- page intro ---------- */
+  .page-hero{ padding-top:48px; padding-bottom:36px; text-align:center; }
+  @media (min-width:640px){ .page-hero{ padding-top:60px; padding-bottom:44px; } }
+  .page-hero h1{ font-size:clamp(2.2rem, 6.5vw, 3.4rem); }
+  .page-hero p.lead{ font-size:1.1rem; color:var(--ink-soft); max-width:46ch; margin:16px auto 0; }
+
+  main{ padding-bottom:40px; }
+
+  /* ---------- form cards ---------- */
+  .f-card{
+    background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm);
+    border-radius:var(--r-card); padding:26px 24px; margin-bottom:22px;
+  }
+  @media (min-width:640px){ .f-card{ padding:32px 34px; } }
+  .f-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
+  .f-head .f-num{
+    font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:1.3rem; line-height:1;
+    color:var(--plum); flex:none;
+  }
+  .f-card:nth-of-type(1) .f-num{ color:var(--violet); }
+  .f-card:nth-of-type(2) .f-num{ color:var(--coral); }
+  .f-card:nth-of-type(3) .f-num{ color:var(--mint); }
+  .f-card:nth-of-type(4) .f-num{ color:var(--pink); }
+  .f-head h2{ font-size:1.28rem; }
+  .f-sub{ color:var(--ink-soft); font-size:.9rem; margin:-10px 0 18px 0; }
+
+  label.f-label{ display:block; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:9px; }
+
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip-opt{ position:relative; cursor:pointer; }
+  .chip-opt input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .chip-opt span{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:.86rem; font-weight:700;
+    padding:10px 16px; border-radius:var(--r-pill);
+    border:2px solid var(--ink); background:var(--paper-tint);
+    transition:background .12s, color .12s, transform .1s;
+  }
+  .chip-opt input:checked + span{
+    background:var(--gold); color:var(--maroon); transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink);
+  }
+  .chip-opt input:focus-visible + span{ outline:2px solid var(--plum); outline-offset:2px; }
+
+  textarea, input[type="text"], input[type="tel"], input[type="email"]{
+    width:100%; font-family:'Work Sans', sans-serif; font-size:.96rem; color:var(--ink);
+    border:2px solid var(--ink); border-radius:var(--r-card);
+    padding:13px 16px; background:var(--paper-tint);
+    outline-offset:2px;
+  }
+  textarea{ min-height:96px; resize:vertical; }
+  textarea::placeholder, input::placeholder{ color:var(--ink-soft); opacity:.75; }
+
+  .upload-box{
+    border:2px dashed var(--ink); border-radius:var(--r-card);
+    padding:26px 20px; text-align:center; background:var(--paper-tint);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    cursor:pointer;
+  }
+  .upload-box svg{ width:30px; height:30px; color:var(--ink-soft); }
+  .upload-box .u-title{ font-weight:800; font-size:.92rem; }
+  .upload-box .u-sub{ font-size:.82rem; color:var(--ink-soft); }
+  .upload-box input[type="file"]{ display:none; }
+
+  .checkbox-row{ display:flex; align-items:flex-start; gap:10px; margin-top:16px; }
+  .checkbox-row input{ margin-top:3px; width:18px; height:18px; accent-color:var(--plum); flex:none; }
+  .checkbox-row label{ font-size:.9rem; color:var(--ink-soft); }
+
+  .grid-2{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:600px){ .grid-2{ grid-template-columns:1fr 1fr; } }
+
+  .submit-note{ text-align:center; font-size:.82rem; color:var(--ink-soft); margin-top:12px; }
+  .alt-contact{ text-align:center; font-size:.92rem; margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); }
+  .alt-contact a{ font-weight:800; text-decoration:underline; }
+
+  footer{ background:var(--sand); border-top:1px solid var(--line); padding:36px 0 16px; font-size:.85rem; color:var(--ink-soft); }
+  .foot-grid{ display:grid; grid-template-columns:1fr; gap:28px; margin-bottom:22px; }
+  @media (min-width:700px){ .foot-grid{ grid-template-columns:1.3fr 1fr; gap:32px; align-items:start; } }
+  .foot-brand{ display:flex; align-items:flex-end; gap:18px; }
+  .foot-mascot{ flex:none; }
+  .foot-mascot img{ height:clamp(84px, 11vw, 108px); width:auto; display:block; }
+  .foot-mascot-mobile{ display:none; }
+  @media (max-width:699px){
+    .foot-mascot{ display:none; }
+    .legal-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .foot-mascot-mobile{ display:flex; flex:none; }
+    .foot-mascot-mobile img{ height:clamp(86px, 22vw, 114px); width:auto; }
+  }
+  .foot-links{ display:flex; flex-direction:column; gap:28px; }
+  @media (min-width:700px){ .foot-links{ flex-direction:row; gap:28px; align-items:flex-start; } }
+  footer h5{ font-family:'Work Sans', sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:.72rem; color:var(--ink); margin:0 0 12px; }
+  footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color:var(--plum); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+
+<header>
+  <div class="nav wrap">
+    <a href="header-concept.html" class="logo" title="Zurück zur Startseite">
+      <img src="img/logo/logo_handyman_crew.webp" alt="Golden Boy · Handwerker-Team · Berlin" class="logo-mark">
+    </a>
+    <nav class="nav-links">
+      <a href="header-concept.de.html#services">Leistungen</a>
+      <a href="header-concept.de.html#how">So funktioniert's</a>
+      <a href="header-concept.de.html#guarantees">Garantien</a>
+      <a href="header-concept.de.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <details class="lang-switch">
+        <summary>DE</summary>
+        <div class="lang-menu">
+          <a href="request.html">English</a>
+          <a href="request.de.html" class="active">Deutsch</a>
+          <a href="request.ru.html">Русский</a>
+        </div>
+      </details>
+      <a class="btn-header" href="request.de.html">Preis anfragen</a>
+      <details class="mobile-nav">
+        <summary class="menu-toggle"><span></span><span></span><span></span></summary>
+        <div class="mobile-menu">
+          <a href="header-concept.de.html#services">Leistungen</a>
+          <a href="header-concept.de.html#how">So funktioniert's</a>
+          <a href="header-concept.de.html#guarantees">Garantien</a>
+          <a href="header-concept.de.html#faq">FAQ</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+
+<main>
+
+  <section class="page-hero wrap">
+    <span class="eyebrow">Preis anfragen</span>
+    <h1>Erzähl uns, was zu tun ist</h1>
+    <p class="lead">Innerhalb von 30 Minuten schicken wir dir den finalen Preis und schlagen einen Termin für den Besuch vor.</p>
+  </section>
+
+  <form class="form-wrap" id="requestForm">
+
+    <div class="f-card">
+      <div class="f-head"><span class="f-num">01</span><h2>Was brauchst du?</h2></div>
+      <p class="f-sub">Eine oder mehrere Optionen wählen.</p>
+      <div class="chip-row">
+        <label class="chip-opt"><input type="checkbox" name="job" value="handyman_work"><span>Möbel &amp; Montage</span></label>
+        <label class="chip-opt"><input type="checkbox" name="job" value="small_repairs"><span>Kleine Reparaturen</span></label>
+        <label class="chip-opt"><input type="checkbox" name="job" value="appliance_door"><span>Geräte &amp; Türen</span></label>
+        <label class="chip-opt"><input type="checkbox" name="job" value="full_list"><span>Ein paar kleine Aufgaben</span></label>
+        <label class="chip-opt"><input type="checkbox" name="job" value="move_in_out"><span>Einzug / Auszug</span></label>
+        <label class="chip-opt"><input type="checkbox" name="job" value="other"><span>Etwas anderes</span></label>
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-head"><span class="f-num">02</span><h2>Auftrag beschreiben &amp; Fotos hinzufügen</h2></div>
+      <label class="f-label" for="desc">Auftrag beschreiben</label>
+      <textarea id="desc" placeholder="z. B. einen PAX-Kleiderschrank (2 Elemente) aufbauen, zwei Deckenlampen und eine Gardinenstange im Schlafzimmer anbringen" required></textarea>
+      <div style="height:16px;"></div>
+      <label class="f-label">Fotos hinzufügen</label>
+      <label class="upload-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+        <span class="u-title">Zum Hochladen von Fotos tippen</span>
+        <span class="u-sub">Je mehr Fotos, desto genauer der Preis. Du kannst das überspringen und sie später per WhatsApp schicken.</span>
+        <input type="file" multiple accept="image/*">
+      </label>
+      <div class="checkbox-row">
+        <input type="checkbox" id="buybring">
+        <label for="buybring"><b>Material besorgen:</b> wir holen, was für den Auftrag gebraucht wird, abgerechnet zum Einkaufspreis.</label>
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-head"><span class="f-num">03</span><h2>Wann und wo</h2></div>
+      <label class="f-label" for="addr">Adresse oder Stadtteil</label>
+      <input type="text" id="addr" placeholder="z. B. Neukölln, Weserstraße" autocomplete="street-address">
+      <div style="height:20px;"></div>
+      <label class="f-label">Wann brauchst du es?</label>
+      <div class="chip-row">
+        <label class="chip-opt"><input type="radio" name="when" value="asap"><span>So schnell wie möglich</span></label>
+        <label class="chip-opt"><input type="radio" name="when" value="this_week"><span>Diese Woche</span></label>
+        <label class="chip-opt"><input type="radio" name="when" value="next_week"><span>Nächste Woche</span></label>
+        <label class="chip-opt"><input type="radio" name="when" value="specific_date"><span>Bestimmtes Datum</span></label>
+      </div>
+      <div style="height:20px;"></div>
+      <label class="f-label">Beste Tageszeit</label>
+      <div class="chip-row">
+        <label class="chip-opt"><input type="radio" name="time" value="morning"><span>Vormittag</span></label>
+        <label class="chip-opt"><input type="radio" name="time" value="afternoon"><span>Nachmittag</span></label>
+        <label class="chip-opt"><input type="radio" name="time" value="evening"><span>Abend</span></label>
+        <label class="chip-opt"><input type="radio" name="time" value="any"><span>Egal wann</span></label>
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-head"><span class="f-num">04</span><h2>Deine Kontaktdaten</h2></div>
+      <div class="grid-2">
+        <div>
+          <label class="f-label" for="name">Name</label>
+          <input type="text" id="name" placeholder="Dein Name" autocomplete="name">
+        </div>
+        <div>
+          <label class="f-label" for="phone">Telefon oder WhatsApp</label>
+          <input type="tel" id="phone" placeholder="+49 ..." autocomplete="tel" required>
+        </div>
+      </div>
+      <div style="height:18px;"></div>
+      <label class="f-label" for="email">E-Mail</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+      <div style="height:20px;"></div>
+      <label class="f-label">Bevorzugte Sprache</label>
+      <div class="chip-row">
+        <label class="chip-opt"><input type="radio" name="lang" value="en" checked><span>English</span></label>
+        <label class="chip-opt"><input type="radio" name="lang" value="de"><span>Deutsch</span></label>
+        <label class="chip-opt"><input type="radio" name="lang" value="ru"><span>Русский</span></label>
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="checkbox-row" style="margin-top:0;">
+        <input type="checkbox" id="agree">
+        <label for="agree">Ich stimme den AGB und der Verarbeitung meiner personenbezogenen Daten zu.</label>
+      </div>
+      <div style="height:20px;"></div>
+      <button type="submit" class="btn btn-primary btn-block">Preis anfragen</button>
+      <p class="submit-note">Kostenlose Anfrage, unverbindlich.</p>
+      <div class="alt-contact">
+        Lieber direkt schreiben? <a data-wa href="https://wa.me/message/VNRHBH55QPZSE1" target="_blank" rel="noopener">Fotos per WhatsApp schicken →</a>
+      </div>
+    </div>
+
+  </form>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div>
+          <div class="logo">
+            <img src="img/logo/title_ink_small.webp" alt="Golden Boy" class="logo-mark" style="height:32px;">
+            <span style="color:var(--ink-soft);">Handwerker-Team · Berlin</span>
+          </div>
+          <p style="margin:14px 0 0; max-width:34ch;">Ein Handwerker-Team für Menschen, die einziehen, sich einrichten oder ausziehen: Festpreise, eigener Standard, ein Besuch.</p>
+        </div>
+        <div class="foot-mascot">
+          <img src="img/footer-bike.webp" alt="">
+        </div>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h5>Website</h5>
+          <ul>
+            <li><a href="header-concept.de.html#services">Leistungen</a></li>
+            <li><a href="header-concept.de.html#pricing">Preise</a></li>
+            <li><a href="header-concept.de.html#guarantees">Garantien</a></li>
+            <li><a href="header-concept.de.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="legal-row">
+          <div>
+            <h5>Rechtliches</h5>
+            <ul>
+              <li><a href="impressum.html">Impressum</a></li>
+              <li><a href="datenschutz.html">Datenschutz</a></li>
+              <li><a href="agb.html">AGB</a></li>
+            </ul>
+          </div>
+          <div class="foot-mascot-mobile"><img src="img/footer-bike.webp" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Golden Boy Handwerker-Team.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('click', function(e){
+    document.querySelectorAll('.lang-switch[open], .mobile-nav[open]').forEach(function(el){
+      if(!el.contains(e.target)) el.removeAttribute('open');
+    });
+  });
+
+  // ---- n8n webhook integration -------------------------------------
+  // Replace with the real n8n webhook URL once it's live.
+  const WEBHOOK_URL = GB_CONFIG.webhookUrl;
+  const PAGE_LANGUAGE = 'de';
+  const THANK_YOU_PAGE = 'thank-you.de.html';
+
+  const requestForm = document.getElementById('requestForm');
+
+  function checkedValues(name){
+    return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(el){ return el.value; });
+  }
+  function radioValue(name){
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : null;
+  }
+
+  function buildPayload(){
+    const fileInput = document.querySelector('.upload-box input[type="file"]');
+    return {
+      submittedAt: new Date().toISOString(),
+      source: 'request-form',
+      pageLanguage: PAGE_LANGUAGE,
+      job: {
+        types: checkedValues('job'),
+        description: document.getElementById('desc').value,
+        photoCount: fileInput && fileInput.files ? fileInput.files.length : 0,
+        buyMaterials: document.getElementById('buybring').checked
+      },
+      schedule: {
+        address: document.getElementById('addr').value,
+        when: radioValue('when'),
+        timeOfDay: radioValue('time')
+      },
+      contact: {
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        preferredLanguage: radioValue('lang')
+      },
+      agreedToTerms: document.getElementById('agree').checked
+    };
+  }
+
+  requestForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!requestForm.checkValidity()){
+      requestForm.reportValidity();
+      return;
+    }
+
+    const payload = buildPayload();
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(function(err){
+      console.warn('Webhook not reachable yet (expected until n8n is wired up):', err);
+    }).finally(function(){
+      window.location.href = THANK_YOU_PAGE;
+    });
+  });
+</script>

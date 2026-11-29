@@ -1,0 +1,373 @@
+<meta charset="UTF-8">
+<title>AGB — Golden Boy Handwerker-Team</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-400.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-600.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Work Sans';
+    src:url('fonts/work-sans-800.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    --paper:#FFFFFF;
+    --paper-tint:#F6F1E7;
+    --sand:#F0E2C4;
+    --ink:#211A13;
+    --ink-soft:#6C6052;
+    --line:#E3D5B8;
+    --cream:#FBF6EC;
+
+    --violet:#5B2A86;    --violet-dark:#45205F;
+    --coral:#FF6B45;     --coral-dark:#E8542E;
+    --mint:#0E7A5F;      --mint-dark:#0A5C47;
+    --pink:#FF5C94;      --pink-dark:#E8437C;
+    --maroon:#3B0F2E;    --maroon-dark:#2A0921;
+    --gold:#FFB92B;      --gold-dark:#E89F12;
+
+    --plum:var(--maroon); --plum-dark:var(--maroon-dark);
+    --moss:var(--mint);   --moss-dark:var(--mint-dark);
+    --rust:var(--coral);  --rust-dark:var(--coral-dark);
+    --ochre:var(--gold);  --ochre-dark:var(--gold-dark);
+
+    --shadow: 0 14px 34px -20px rgba(33,26,19,.35);
+    --r-card:8px;
+    --r-block:2px;
+    --r-pill:8px;
+
+    --stroke: 2.5px solid var(--ink);
+    --shadow-hard: 5px 5px 0 var(--ink);
+    --shadow-hard-sm: 3px 3px 0 var(--ink);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    max-width:100vw;
+    overflow-x:hidden;
+    background:var(--paper-tint);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+  @media (min-width:640px){ .wrap{ padding:0 32px; } }
+  :focus-visible{ outline:2px solid var(--plum); outline-offset:3px; border-radius:4px; }
+
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    letter-spacing:-.008em;
+    text-wrap:balance;
+    margin:0;
+    line-height:1.1;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:var(--maroon);
+    border-bottom:3px solid var(--gold);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:10px; padding-bottom:10px;
+    gap:16px;
+  }
+  @media (max-width:759px){ .nav{ padding-top:6px; padding-bottom:6px; } }
+  .logo{
+    display:flex; flex-direction:column; align-items:flex-start; line-height:1; gap:0;
+    text-decoration:none; color:inherit;
+    flex:none;
+  }
+  .logo-mark{ height:34px; width:auto; }
+  @media (min-width:640px){ .logo-mark{ height:44px; } }
+  @media (min-width:960px){ .logo-mark{ height:50px; } }
+  .nav-links{display:flex; gap:26px; font-family:'Work Sans', sans-serif; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--cream);}
+  .nav-links a{ position:relative; text-decoration:none; opacity:.78; padding-bottom:5px; transition:opacity .15s; color:inherit; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .2s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{ transform:scaleX(1); }
+  @media (max-width:760px){ .nav-links{display:none;} }
+  .btn-header{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.86rem;
+    text-transform:uppercase; letter-spacing:.06em;
+    padding:12px 20px; border-radius:var(--r-pill);
+    text-decoration:none; cursor:pointer; border:var(--stroke);
+    white-space:nowrap; flex:none;
+    background:var(--gold); color:var(--maroon);
+    box-shadow:4px 4px 0 var(--cream);
+    transition:background .12s, transform .12s, box-shadow .12s;
+  }
+  .btn-header:hover{ background:#FFC94D; transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--cream); }
+  .btn-header:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--cream); }
+  @media (min-width:640px){ .btn-header{ padding:14px 24px; font-size:.9rem; } }
+
+  .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
+
+  /* mobile hamburger menu */
+  .mobile-nav{ display:none; position:relative; background:none; border:none; box-shadow:none; filter:none; }
+  .mobile-nav > summary{ -webkit-appearance:none; appearance:none; }
+  .menu-toggle{
+    list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    -webkit-appearance:none; appearance:none;
+    display:flex; flex-direction:column; justify-content:center; gap:5px;
+    width:26px; height:38px; padding:0; margin:0;
+    background:none; border:none; box-shadow:none; outline:none; filter:none;
+  }
+  .menu-toggle::-webkit-details-marker{ display:none; }
+  .menu-toggle span{ display:block; width:100%; height:2px; background:var(--gold); opacity:.9; border-radius:2px; }
+  .mobile-nav[open] .menu-toggle span{ opacity:1; }
+  .mobile-menu{
+    display:none;
+    position:absolute; top:calc(100% + 10px); right:0; z-index:50;
+    background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm);
+    border-radius:var(--r-card); padding:10px; min-width:200px;
+    flex-direction:column; gap:2px;
+  }
+  .mobile-nav[open] .mobile-menu{ display:flex; }
+  .mobile-menu a{
+    display:block; padding:10px 12px; border-radius:5px;
+    font-family:'Work Sans', sans-serif; font-weight:800; font-size:.85rem;
+    text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink); text-decoration:none;
+  }
+  .mobile-menu a:hover{ background:var(--paper-tint); }
+  @media (max-width:759px){
+    .mobile-nav{ display:block; }
+    .btn-header{ display:none; }
+  }
+
+  /* ---------- page intro ---------- */
+  .page-hero{ padding-top:40px; padding-bottom:8px; max-width:820px; margin:0 auto; }
+  @media (min-width:640px){ .page-hero{ padding-top:52px; padding-bottom:8px; } }
+  .page-hero h1{ font-size:clamp(1.9rem, 5vw, 2.6rem); }
+
+  main{ padding-bottom:40px; }
+
+  /* ---------- legal content ---------- */
+  .legal{ padding:28px 0 56px; }
+  .legal .wrap{ max-width:820px; }
+  .legal h2{ font-size:1.4rem; margin:38px 0 12px; }
+  .legal h2:first-of-type{ margin-top:8px; }
+  .legal h3{ font-size:1.05rem; margin:20px 0 8px; font-family:'Work Sans', sans-serif; font-weight:800; }
+  .legal p{ margin:0 0 14px; color:var(--ink-soft); }
+  .legal address{ font-style:normal; margin:0 0 14px; color:var(--ink-soft); line-height:1.7; }
+  .legal ul, .legal ol{ margin:0 0 14px; padding-left:22px; color:var(--ink-soft); }
+  .legal li{ margin-bottom:6px; }
+  .legal strong{ color:var(--ink); }
+  .legal a{ text-decoration:underline; color:var(--plum); }
+  .legal .todo{ background:var(--sand); border:1px dashed var(--ink-soft); border-radius:4px; padding:1px 7px; font-size:.86em; white-space:nowrap; }
+  .legal .intro-note{ background:var(--paper); border:var(--stroke); box-shadow:var(--shadow-hard-sm); border-radius:var(--r-card); padding:18px 20px; margin-bottom:30px; font-size:.92rem; }
+  .legal .intro-note p{ margin:0; color:var(--ink-soft); }
+
+  footer{ background:var(--sand); border-top:1px solid var(--line); padding:36px 0 16px; font-size:.85rem; color:var(--ink-soft); }
+  .foot-grid{ display:grid; grid-template-columns:1fr; gap:28px; margin-bottom:22px; }
+  @media (min-width:700px){ .foot-grid{ grid-template-columns:1.3fr 1fr; gap:32px; align-items:start; } }
+  .foot-brand{ display:flex; align-items:flex-end; gap:18px; }
+  .foot-mascot{ flex:none; }
+  .foot-mascot img{ height:clamp(84px, 11vw, 108px); width:auto; display:block; }
+  .foot-mascot-mobile{ display:none; }
+  @media (max-width:699px){
+    .foot-mascot{ display:none; }
+    .legal-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .foot-mascot-mobile{ display:flex; flex:none; }
+    .foot-mascot-mobile img{ height:clamp(86px, 22vw, 114px); width:auto; }
+  }
+  .foot-links{ display:flex; flex-direction:column; gap:28px; }
+  @media (min-width:700px){ .foot-links{ flex-direction:row; gap:28px; align-items:flex-start; } }
+  footer h5{ font-family:'Work Sans', sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:.72rem; color:var(--ink); margin:0 0 12px; }
+  footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color:var(--plum); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+
+<header>
+  <div class="nav wrap">
+    <a href="header-concept.html" class="logo" title="Zur Startseite">
+      <img src="img/logo/logo_handyman_crew.webp" alt="Golden Boy · Handwerker-Team · Berlin" class="logo-mark">
+    </a>
+    <nav class="nav-links">
+      <a href="header-concept.html#services">Services</a>
+      <a href="header-concept.html#how">How it works</a>
+      <a href="header-concept.html#guarantees">Guarantees</a>
+      <a href="header-concept.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-header" href="request.html">Get my price</a>
+      <details class="mobile-nav">
+        <summary class="menu-toggle"><span></span><span></span><span></span></summary>
+        <div class="mobile-menu">
+          <a href="header-concept.html#services">Services</a>
+          <a href="header-concept.html#how">How it works</a>
+          <a href="header-concept.html#guarantees">Guarantees</a>
+          <a href="header-concept.html#faq">FAQ</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero wrap">
+    <h1>Allgemeine Geschäftsbedingungen</h1>
+  </section>
+
+  <section class="legal">
+    <div class="wrap">
+
+      <div class="intro-note">
+        <p>Entwurf auf Basis der üblichen Anforderungen des deutschen Zivil- und Verbraucherrechts (BGB, insb. Werkvertragsrecht und Fernabsatzrecht). Bitte vor Veröffentlichung durch einen Rechtsanwalt prüfen lassen — insbesondere den Abschnitt zum Widerrufsrecht.</p>
+      </div>
+
+      <h2>§ 1 Geltungsbereich</h2>
+      <p>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über Handwerker- und Reparaturleistungen zwischen Erich Bachmann, Golden Boy Handwerker-Team (nachfolgend „Golden Boy“) und seinen Kunden, die über die Website, per WhatsApp oder auf anderem Weg zustande kommen. Abweichende Bedingungen des Kunden werden nicht Vertragsbestandteil, es sei denn, Golden Boy stimmt ihrer Geltung ausdrücklich schriftlich zu.</p>
+
+      <h2>§ 2 Vertragsschluss</h2>
+      <p>Die Angaben des Kunden im Anfrageformular oder per WhatsApp stellen eine unverbindliche Anfrage dar. Auf dieser Grundlage übermittelt Golden Boy ein konkretes Angebot mit Festpreis bzw. Stundensatz und vorgeschlagenem Termin. Der Vertrag kommt zustande, sobald der Kunde dieses Angebot (schriftlich, per WhatsApp oder mündlich) annimmt bzw. den vorgeschlagenen Termin bestätigt.</p>
+
+      <h2>§ 3 Leistungen</h2>
+      <p>Golden Boy erbringt Handwerker- und Reparaturleistungen im auf der Website beschriebenen Umfang (u. a. Möbelmontage, Montage und Aufhängen, kleine Reparaturen, Reparatur von Türen und Geräten). Leistungen, die eine Eintragung in die Handwerksrolle voraussetzen — insbesondere Elektroinstallation, Sanitärinstallation und umfangreiche Malerarbeiten — werden ausschließlich durch zertifizierte Meisterbetriebe als Subunternehmer erbracht; hierauf wird der Kunde vor Auftragsausführung hingewiesen.</p>
+
+      <h2>§ 4 Preise und Zahlung</h2>
+      <p>Es gilt der auf der Website genannte Stundensatz sowie eine Mindestpauschale für die Anfahrt. Stellt sich vor Ort heraus, dass der Auftrag umfangreicher ist als ursprünglich angenommen, informiert Golden Boy den Kunden vor Fortsetzung der Arbeiten über den geänderten Preis; die Arbeiten werden erst nach Zustimmung des Kunden fortgesetzt.</p>
+      <p>Die Zahlung erfolgt bar oder per Überweisung unmittelbar nach Abschluss der Arbeiten. Eine Vorauskasse oder Anzahlung wird nicht verlangt. Die genannten Preise verstehen sich inklusive der gesetzlichen Umsatzsteuer.</p>
+
+      <h2>§ 5 Termine, Verspätung, Terminänderung</h2>
+      <p>Golden Boy nennt dem Kunden ein Zeitfenster von in der Regel einer Stunde für das Eintreffen des Handwerkers. Verzögert sich das Eintreffen um mehr als 30 Minuten über dieses Zeitfenster hinaus, gewährt Golden Boy dem Kunden ohne gesonderte Aufforderung einen Nachlass von 10 % auf den Rechnungsbetrag des jeweiligen Auftrags.</p>
+      <p>Der Kunde kann einen vereinbarten Termin bis 8 Stunden vor dem vereinbarten Zeitpunkt kostenfrei verschieben oder absagen. Bei kurzfristigeren Absagen kann Golden Boy eine pauschale Anfahrtsgebühr in Rechnung stellen.</p>
+
+      <h2>§ 6 Material und Einkauf</h2>
+      <p>Kleinteile und Standardmaterial bringt Golden Boy in der Regel selbst mit und rechnet sie im Stundensatz bzw. gesondert ab. Auf Wunsch des Kunden beschafft Golden Boy auch größere Materialien oder Möbelteile; diese werden zum Einkaufspreis ohne Aufschlag anhand des Kaufbelegs abgerechnet.</p>
+
+      <h2>§ 7 Mängelgewährleistung</h2>
+      <p>Für die erbrachten Werkleistungen gelten die gesetzlichen Gewährleistungsvorschriften des Werkvertragsrechts (§§ 631 ff. BGB). Zeigt sich innerhalb der Gewährleistungsfrist ein Mangel an der ausgeführten Leistung, hat der Kunde Golden Boy zunächst Gelegenheit zur Nacherfüllung zu geben. Meldungen zu Mängeln können über die auf der Website genannten Kontaktdaten erfolgen.</p>
+
+      <h2>§ 8 Haftung</h2>
+      <p>Golden Boy haftet unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie bei Vorsatz und grober Fahrlässigkeit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten (Kardinalpflichten) ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen. Golden Boy ist im Rahmen seiner gewerblichen Tätigkeit haftpflichtversichert; Schäden, die ein Handwerker während der Ausführung der Arbeiten am Eigentum des Kunden verursacht, werden im Rahmen dieser Versicherung reguliert.</p>
+
+      <h2>§ 9 Widerrufsrecht für Verbraucher</h2>
+      <p>Verbrauchern steht bei Verträgen, die im Fernabsatz (z. B. über das Anfrageformular oder WhatsApp) geschlossen werden, grundsätzlich ein gesetzliches Widerrufsrecht zu.</p>
+
+      <h3>Widerrufsrecht</h3>
+      <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsschlusses.</p>
+      <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Erich Bachmann, Golden Boy Handwerker-Team, Warschauer Straße 34, 10243 Berlin, E-Mail: <a href="mailto:hello@goldenboy.berlin">hello@goldenboy.berlin</a>) mittels einer eindeutigen Erklärung (z. B. per Post, Telefax oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das untenstehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist. Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+
+      <h3>Folgen des Widerrufs</h3>
+      <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart.</p>
+      <p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p>
+
+      <h3>Vorzeitiges Erlöschen des Widerrufsrechts</h3>
+      <p>Da viele Aufträge kurzfristig bzw. am selben Tag ausgeführt werden, weisen wir ausdrücklich darauf hin: Ihr Widerrufsrecht erlischt vorzeitig, wenn Golden Boy die Dienstleistung vollständig erbracht hat und mit der Ausführung erst begonnen hat, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung verlieren. Diese Zustimmung wird bei der Terminbestätigung eingeholt.</p>
+
+      <h3>Muster-Widerrufsformular</h3>
+      <p>(Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+      <p>
+        An: Erich Bachmann, Golden Boy Handwerker-Team, Warschauer Straße 34, 10243 Berlin, E-Mail: <a href="mailto:hello@goldenboy.berlin">hello@goldenboy.berlin</a><br><br>
+        Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung:<br>
+        Bestellt am: _______________<br>
+        Name des/der Verbraucher(s): _______________<br>
+        Anschrift des/der Verbraucher(s): _______________<br>
+        Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier): _______________<br>
+        Datum: _______________
+      </p>
+
+      <h2>§ 10 Datenschutz</h2>
+      <p>Informationen zum Umgang mit personenbezogenen Daten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+
+      <h2>§ 11 Schlussbestimmungen</h2>
+      <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Ist der Kunde Verbraucher, gilt dies nur insoweit, als dadurch zwingende Verbraucherschutzvorschriften seines gewöhnlichen Aufenthaltsortes nicht eingeschränkt werden. Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen hiervon unberührt.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div>
+          <div class="logo">
+            <img src="img/logo/title_ink_small.webp" alt="Golden Boy" class="logo-mark" style="height:32px;">
+            <span style="color:var(--ink-soft);">Handyman Crew · Berlin</span>
+          </div>
+          <p style="margin:14px 0 0; max-width:34ch;">A handyman crew for people moving in, settling down, or moving out: fixed prices, our own standard, one visit.</p>
+        </div>
+        <div class="foot-mascot">
+          <img src="img/footer-bike.webp" alt="">
+        </div>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h5>Site</h5>
+          <ul>
+            <li><a href="header-concept.html#services">Services</a></li>
+            <li><a href="header-concept.html#pricing">Pricing</a></li>
+            <li><a href="header-concept.html#guarantees">Guarantees</a></li>
+            <li><a href="header-concept.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="legal-row">
+          <div>
+            <h5>Legal</h5>
+            <ul>
+              <li><a href="impressum.html">Impressum</a></li>
+              <li><a href="datenschutz.html">Datenschutz</a></li>
+              <li><a href="agb.html">AGB</a></li>
+            </ul>
+          </div>
+          <div class="foot-mascot-mobile"><img src="img/footer-bike.webp" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Golden Boy Handyman Crew.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('click', function(e){
+    document.querySelectorAll('.mobile-nav[open]').forEach(function(el){
+      if(!el.contains(e.target)) el.removeAttribute('open');
+    });
+  });
+</script>
