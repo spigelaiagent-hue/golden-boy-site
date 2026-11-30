@@ -1,5 +1,30 @@
 {
+  "redirects": [
+    { "source": "/header-concept.html", "destination": "/", "permanent": true },
+    { "source": "/header-concept.de.html", "destination": "/de", "permanent": true },
+    { "source": "/header-concept.ru.html", "destination": "/ru", "permanent": true },
+    { "source": "/request.html", "destination": "/request", "permanent": true },
+    { "source": "/request.de.html", "destination": "/de/request", "permanent": true },
+    { "source": "/request.ru.html", "destination": "/ru/request", "permanent": true },
+    { "source": "/thank-you.html", "destination": "/thank-you", "permanent": true },
+    { "source": "/thank-you.de.html", "destination": "/de/thank-you", "permanent": true },
+    { "source": "/thank-you.ru.html", "destination": "/ru/thank-you", "permanent": true },
+    { "source": "/impressum.html", "destination": "/impressum", "permanent": true },
+    { "source": "/datenschutz.html", "destination": "/datenschutz", "permanent": true },
+    { "source": "/agb.html", "destination": "/agb", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/", "destination": "/header-concept.html" }
+    { "source": "/", "destination": "/header-concept.html" },
+    { "source": "/de", "destination": "/header-concept.de.html" },
+    { "source": "/ru", "destination": "/header-concept.ru.html" },
+    { "source": "/request", "destination": "/request.html" },
+    { "source": "/de/request", "destination": "/request.de.html" },
+    { "source": "/ru/request", "destination": "/request.ru.html" },
+    { "source": "/thank-you", "destination": "/thank-you.html" },
+    { "source": "/de/thank-you", "destination": "/thank-you.de.html" },
+    { "source": "/ru/thank-you", "destination": "/thank-you.ru.html" },
+    { "source": "/impressum", "destination": "/impressum.html" },
+    { "source": "/datenschutz", "destination": "/datenschutz.html" },
+    { "source": "/agb", "destination": "/agb.html" }
   ]
 }

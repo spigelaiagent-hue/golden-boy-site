@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /thank-you.html
-Disallow: /thank-you.de.html
-Disallow: /thank-you.ru.html
+Disallow: /thank-you
+Disallow: /de/thank-you
+Disallow: /ru/thank-you
 
 Sitemap: https://goldenboy.homes/sitemap.xml
