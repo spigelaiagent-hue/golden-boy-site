@@ -7,5 +7,10 @@ window.GB_CONFIG = {
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-wa]').forEach(function (a) {
     a.href = window.GB_CONFIG.whatsappUrl;
+    a.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'whatsapp_click', { page_language: document.documentElement.lang });
+      }
+    });
   });
 });
