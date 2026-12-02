@@ -13,4 +13,15 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+
+  document.querySelectorAll('[data-gmp]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'get_my_price_click', {
+          location: a.getAttribute('data-gmp'),
+          page_language: document.documentElement.lang
+        });
+      }
+    });
+  });
 });
